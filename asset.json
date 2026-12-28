@@ -1,13 +1,21 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.1.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "ash-bed",
   "title": "Ash bed",
   "description": "An adjustable bed of ash with bits of charcoal in it, for Blender: fireplaces, campfires and burnt patches.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/ash-bed",
+  "tags": [
+    "ash",
+    "campfire",
+    "charcoal",
+    "fireplace",
+    "ground"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   },
