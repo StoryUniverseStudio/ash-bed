@@ -1,28 +1,129 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "ash-bed",
   "title": "Ash bed",
   "description": "An adjustable bed of ash with bits of charcoal in it, for Blender: fireplaces, campfires and burnt patches.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/ash-bed",
-  "tags": [
-    "ash",
-    "campfire",
-    "charcoal",
-    "fireplace",
-    "ground"
-  ],
+  "tags": ["ash", "campfire", "charcoal", "fireplace", "ground"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "release_files": {
-    "Ash bed - Hero.blend": {
-      "size": 75647918,
-      "sha256": "9517b8be41c2e2fc7f44c7749e52fe34e109fb3474c451a644e7cd3cbcc35555"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "ash-bed-700", "name": "Ash bed 700", "offer": {"kind": "node_group", "name": "Ash bed"}, "settings": {"Seed": 1}},
+    {
+      "id": "ash-heap-300",
+      "name": "Ash heap 300",
+      "offer": {"kind": "node_group", "name": "Ash bed"},
+      "settings": {"Seed": 2, "Length": 0.3, "Width": 0.28, "Height": 0.06, "Fade": 0.35}
+    },
+    {
+      "id": "old-ash-bed-1100",
+      "name": "Old ash bed 1100",
+      "offer": {"kind": "node_group", "name": "Ash bed"},
+      "settings": {"Seed": 3, "Length": 1.12, "Width": 1.08, "Height": 0.012, "Soot": 1.0, "Hollow": 0.6, "Bits": 0.6}
+    },
+    {
+      "id": "fresh-ash-bed-1100",
+      "name": "Fresh ash bed 1100",
+      "offer": {"kind": "node_group", "name": "Ash bed"},
+      "settings": {"Seed": 4, "Length": 1.12, "Width": 1.08, "Height": 0.03, "Soot": 1.0, "Bits": 1.0}
+    },
+    {
+      "id": "cold-ash-bed-1100",
+      "name": "Cold ash bed 1100",
+      "offer": {"kind": "node_group", "name": "Ash bed"},
+      "settings": {"Seed": 5, "Length": 1.14, "Width": 1.1, "Height": 0.035, "Soot": 1.0, "Bits": 1.0, "Lumps": 0.8}
     }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Ash bed",
+        "kind": "node_group",
+        "file": "Ash bed.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.7, "min": 0.05, "max": 10.0},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.66, "min": 0.05, "max": 10.0},
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.035,
+            "min": 0.002,
+            "max": 1.0,
+            "description": "How high the middle is heaped"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different heap for each number"},
+          {
+            "name": "Uneven edge",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How far the outline wanders from an oval"
+          },
+          {
+            "name": "Lumps",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Soft mounds and dips"
+          },
+          {
+            "name": "Hollow",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Sinks the middle, as if raked out or rained on"
+          },
+          {
+            "name": "Bits",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How many pieces of charcoal. None at Background"
+          },
+          {"name": "Bit size", "type": "number", "unit": "m", "default": 0.016, "min": 0.003, "max": 0.1, "description": "The biggest ones"},
+          {
+            "name": "Soot",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.8,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Blackens the outer part"
+          },
+          {
+            "name": "Fade",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.02,
+            "max": 1.0,
+            "description": "How much of the edge thins out and lets the ground show"
+          }
+        ],
+        "slots": ["Ash", "Charcoal"],
+        "attributes": ["UVMap", "cavity", "fade", "soot"]
+      },
+      {"name": "Ash bed", "kind": "object", "file": "Ash bed.blend"}
+    ]
   }
 }
